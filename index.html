@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windows 12</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        overscroll-behavior: none;
+        user-select: none;
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 0.2s ease-out forwards;
+      }
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-progress-slide {
+        animation: progress-slide 1.5s infinite ease-in-out;
+      }
+      @keyframes progress-slide {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(100%);
+        }
+      }
+      @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+      }
+      @keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: white; }
+      }
+      @keyframes blink-caret-dark {
+        from, to { border-color: transparent }
+        50% { border-color: black; }
+      }
+      .animate-typing-name {
+        animation: typing 2s steps(7, end) forwards, blink-caret .75s step-end infinite;
+      }
+      .animate-typing-email {
+        animation: typing 3s steps(19, end) 1s forwards, blink-caret-dark .75s step-end 6;
+      }
+      @keyframes typing-key {
+        from { width: 0; }
+        to { width: 100%; }
+      }
+      .animate-typing-key {
+        animation: typing-key 4s steps(29, end) forwards, blink-caret .75s step-end infinite;
+      }
+      @keyframes fly-across {
+        0% {
+          transform: translateX(-50px) translateY(130px) rotate(-15deg) scale(1.1);
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(580px) translateY(50px) rotate(10deg) scale(1.1);
+          opacity: 0;
+        }
+      }
+      .animate-fly-across {
+          animation: fly-across 5s ease-in-out infinite;
+          animation-delay: 0.5s;
+      }
+
+      /* PIN Animation styles */
+      @keyframes gradient-border-anim {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      @keyframes cursor-path-pin {
+        0% { opacity: 0; transform: translate(-80px, 60px) scale(1); }
+        10% { opacity: 1; transform: translate(-80px, 60px) scale(1); }
+        25% { transform: translate(30px, 10px) scale(1); }
+        30% { transform: translate(30px, 10px) scale(0.9); }
+        35% { transform: translate(30px, 10px) scale(1); }
+        36%, 60% { opacity: 1; }
+        75% { transform: translate(190px, 10px) scale(1); }
+        80% { transform: translate(190px, 10px) scale(0.9); }
+        85% { transform: translate(190px, 10px) scale(1); }
+        95%, 100% { opacity: 0; }
+      }
+
+      @keyframes pin-typing-text {
+        0%, 35% { width: 0ch; }
+        40% { width: 1ch; }
+        45% { width: 2ch; }
+        50% { width: 3ch; }
+        55%, 85% { width: 4ch; }
+        86%, 100% { width: 4ch; opacity: 0; }
+      }
+      
+      @keyframes blink-caret-pin {
+        from, to { border-color: transparent }
+        50% { border-color: currentColor; }
+      }
+
+      @keyframes dots-appear-pin {
+        0%, 85% { opacity: 0; }
+        86%, 100% { opacity: 1; }
+      }
+      
+      @keyframes eye-open-anim {
+        0%, 85% { opacity: 1; }
+        86%, 100% { opacity: 0; }
+      }
+
+      @keyframes eye-closed-anim {
+        0%, 85% { opacity: 0; }
+        86%, 100% { opacity: 1; }
+      }
+      
+      .animate-gradient-border-box {
+          position: relative;
+          padding: 3px;
+          overflow: hidden;
+          border-radius: 8px;
+          width: 250px;
+          height: 52px;
+          background: #f0f0f0;
+          z-index: 0;
+      }
+      .dark .animate-gradient-border-box {
+          background: #1f2937; /* dark:bg-gray-800 */
+      }
+      .animate-gradient-border-box::before {
+          content: '';
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: conic-gradient(from 180deg, #4f46e5, #ec4899, #10b981, #f59e0b, #4f46e5);
+          animation: gradient-border-anim 4s linear infinite;
+          z-index: 1;
+      }
+      .pin-anim-inner-box {
+          position: relative;
+          z-index: 2;
+          border-radius: 6px;
+      }
+      
+      .animate-pin-typing {
+          animation: 
+            pin-typing-text 8s steps(4) 1s infinite,
+            blink-caret-pin 0.75s step-end 1s infinite;
+          animation-fill-mode: forwards;
+      }
+
+      .animate-dots-appear-pin {
+          animation: dots-appear-pin 8s 1s infinite;
+      }
+      
+      .animate-eye-open {
+          animation: eye-open-anim 8s 1s infinite;
+      }
+
+      .animate-eye-closed {
+          animation: eye-closed-anim 8s 1s infinite;
+      }
+
+      .animate-cursor-path-pin {
+          animation: cursor-path-pin 8s ease-in-out 1s infinite;
+      }
+
+      /* OS Select Animation */
+      @keyframes os-select-cursor-flow {
+        0% { opacity: 0; transform: translate(300px, -20px); }
+        5% { opacity: 1; transform: translate(300px, -20px); }
+        /* Move to list */
+        20% { transform: translate(150px, 80px); }
+        /* Click item */
+        25% { transform: translate(150px, 80px) scale(0.9); }
+        30% { transform: translate(150px, 80px) scale(1); }
+        /* Wait */
+        50% { transform: translate(150px, 80px); }
+        /* Move to Next button */
+        65% { transform: translate(260px, 230px); }
+        /* Click Next button */
+        70% { transform: translate(260px, 230px) scale(0.9); }
+        75% { transform: translate(260px, 230px) scale(1); }
+        /* Wait and fade out */
+        95% { opacity: 1; }
+        100% { opacity: 0; transform: translate(260px, 230px); }
+      }
+      
+      /* Slider styles */
+      .slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 4px;
+        background: #4b5563; /* gray-600 */
+        outline: none;
+        opacity: 0.9;
+        transition: opacity .2s;
+        border-radius: 2px;
+      }
+
+      .slider:hover {
+        opacity: 1;
+      }
+
+      .slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: #3b82f6; /* blue-500 */
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+      }
+
+      .slider::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: #3b82f6; /* blue-500 */
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid white;
+      }
+
+      /* Logo transition animation */
+      @keyframes logo-transition-to-setup {
+        0% {
+          transform: translate(0, 0) scale(1);
+          filter: none;
+        }
+        100% {
+          transform: translate(25vw, -5vh) scale(0.19);
+          filter: invert(38%) sepia(98%) saturate(1583%) hue-rotate(187deg) brightness(94%) contrast(102%);
+        }
+      }
+      .animate-logo-transition { 
+        animation: logo-transition-to-setup 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "@google/genai": "https://esm.sh/@google/genai@^1.12.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

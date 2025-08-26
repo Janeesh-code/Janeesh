@@ -1,0 +1,8 @@
+{
+  "name": "Windows 12 Simulator",
+  "description": "A realistic simulator of the Windows 12 operating system, built with React, TypeScript, and Tailwind CSS. Features a full setup guide, simulated installation, and a functional desktop environment.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "prompt": ""
+}
